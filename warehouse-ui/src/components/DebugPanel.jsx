@@ -33,45 +33,47 @@ export default function DebugPanel() {
   };
 
   return (
-    <div style={{ border: '1px solid #orange', padding: 16, borderRadius: 8, backgroundColor: '#fff8f0' }}>
-      <h3>🐛 Debug Panel</h3>
-      <div style={{ marginBottom: 16 }}>
+    <div className="card debug-panel">
+      <div className="card-header">
+        <h3 className="card-title">🐛 Debug Panel</h3>
+      </div>
+      
+      <div style={{ marginBottom: '20px' }}>
         {Object.entries(tests).map(([testName, testFunc]) => (
           <button
             key={testName}
             onClick={() => runTest(testName, testFunc)}
             disabled={loading}
-            style={{ margin: 4, padding: '4px 8px', fontSize: '12px' }}
+            className="btn btn-small"
+            style={{ margin: '4px', backgroundColor: '#fdcb6e', color: '#2d3436' }}
           >
             {testName}
           </button>
         ))}
         <button 
           onClick={() => setDebugOutput('')} 
-          style={{ margin: 4, padding: '4px 8px', fontSize: '12px', backgroundColor: '#ff6b6b', color: 'white' }}
+          className="btn btn-small btn-danger"
+          style={{ margin: '4px' }}
         >
-          Clear
+          🗑️ Clear
         </button>
       </div>
       
-      <div style={{ marginBottom: 8 }}>
-        <strong>API Base URL:</strong> {import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'}
+      <div style={{ marginBottom: '15px', padding: '12px', background: 'rgba(255,255,255,0.1)', borderRadius: '8px' }}>
+        <strong>🌐 API Base URL:</strong> {import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'}
       </div>
       
-      {loading && <p style={{ color: 'orange' }}>Running test...</p>}
+      {loading && (
+        <div style={{ color: '#fdcb6e', marginBottom: '15px' }}>
+          <span className="loading"></span> Running test...
+        </div>
+      )}
       
       <textarea
         value={debugOutput}
         readOnly
-        style={{
-          width: '100%',
-          height: '300px',
-          fontFamily: 'monospace',
-          fontSize: '12px',
-          border: '1px solid #ccc',
-          padding: 8
-        }}
-        placeholder="Debug output will appear here..."
+        className="debug-output"
+        placeholder="🔍 Debug output will appear here. Click any test button above to start debugging..."
       />
     </div>
   );
